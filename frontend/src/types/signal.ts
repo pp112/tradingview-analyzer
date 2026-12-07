@@ -1,3 +1,4 @@
+import type { PortfolioResponse } from "./portfolio";
 import type { PriceVolumeData } from "./priceVolume";
 
 export type Timeframe = "15m" | "30m" | "1h" | "4h" | "1d";
@@ -62,4 +63,5 @@ export type SSEMessage =
 export type InitialDataResponse = {
   signals: Partial<Record<Timeframe, Signal[]>>;
   priceChanges: PriceVolumeData;
+  portfolio: PortfolioResponse;
 };

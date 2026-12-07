@@ -1,11 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from backend.api.dependencies import get_exchange_client, get_portfolio_service
+from backend.api.mappers import make_portfolio_response
 from backend.config import get_logger
 from backend.exchange_portfolio.service import PortfolioService
 from backend.exchanges.base import ExchangeClient
 from backend.schemas.common import ActionResponse
-from backend.schemas.portfolio import OrderResponse, PortfolioResponse, PositionResponse
+from backend.schemas.portfolio import PortfolioResponse
 
 
 logger = get_logger(__name__, "[API]")
@@ -19,23 +20,7 @@ async def get_portfolio(service: PortfolioService = Depends(get_portfolio_servic
     Возвращает последний снимок аккаунта: позиции, ордера, баланс и время снимка.
     """
     logger.info("Запрос открытых позиций и ордеров")
-    portfolio = service.latest
-    if portfolio is None:
-        return PortfolioResponse(
-            positions=[], orders=[], balance=None, updated_at=None
-        )
-    return PortfolioResponse(
-        orders=[
-            OrderResponse.model_validate(order, from_attributes=True)
-            for order in portfolio.orders
-        ],
-        positions=[
-            PositionResponse.model_validate(position, from_attributes=True)
-            for position in portfolio.positions
-        ],
-        balance=portfolio.balance,
-        updated_at=int(portfolio.updated_at * 1000),
-    )
+    return make_portfolio_response(service.latest)
 
 
 @router.post("/orders/{exchange_order_id}/cancel", response_model=ActionResponse)
