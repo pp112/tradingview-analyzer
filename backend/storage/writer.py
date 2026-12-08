@@ -7,12 +7,10 @@ from uuid import uuid4
 import pandas as pd
 
 from backend.models import Timeframe, Signal
-from backend.models.linked_values import CurrentIndicatorValue
 from backend.models.price_volume import PriceVolume
 from backend.storage.paths import (
     CORRELATIONS_FILE, 
     HISTORICAL_DATA_DIR,
-    LINKED_VALUES_FILE,
     PRICE_VOLUME_FILE, 
     historical_data_file, 
     indicators_file, 
@@ -67,13 +65,6 @@ def save_signals(signals: list[Signal], timeframe: Timeframe):
 def save_correlations(correlations: dict[str, float]):
     """Сохраняет корреляции активов в json."""
     write_json(CORRELATIONS_FILE, correlations)
-
-
-def save_linked_values(values: list[CurrentIndicatorValue], timeframe: Timeframe):
-    """Сохраняет текущие значения индикаторов для привязанных сигналов в json."""
-    data = read_json(LINKED_VALUES_FILE, default={})
-    data[timeframe.label] = [v.model_dump(mode="json") for v in values]
-    write_json(LINKED_VALUES_FILE, data)
 
 
 def save_price_volume_changes(changes: list[PriceVolume]):

@@ -66,9 +66,3 @@ export type SignalLinksResponse = {
   positions: PositionSignalLinkResponse[];
   orders: OrderSignalLinkResponse[];
 }
-
-export type CurrentIndicatorValue = {
-  symbol: string;
-  indicator: IndicatorType;
-  value: number;
-};

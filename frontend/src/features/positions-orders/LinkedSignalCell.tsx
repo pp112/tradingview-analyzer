@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { useSignalLinksStore } from "../../store/useSignalLinksStore";
 import { formatTimeAgo } from "../../utils/formatTimeAgo";
 import type { IndicatorType } from "../../types/signal";
 import type {
   OrderSignalLinkResponse,
   PositionSignalLinkResponse,
 } from "../../types/signalLinks";
-import { Link, MoveRight, PenLine, X } from "lucide-react";
+import { Link, PenLine, X } from "lucide-react";
 import { ConfirmPopover } from "../../components/ui/ConfirmPopover";
 
 type LinkType = PositionSignalLinkResponse | OrderSignalLinkResponse;
@@ -34,8 +33,6 @@ export function LinkedSignalCell({
   onEditClick,
   onUnbindClick,
 }: LinkedSignalCellProps) {
-  const getCurrentValue = useSignalLinksStore((s) => s.getCurrentValue);
-
   const [now, setNow] = useState(() => Date.now());
   const [confirmUnbind, setConfirmUnbind] = useState(false);
 
@@ -57,16 +54,6 @@ export function LinkedSignalCell({
       </button>
     );
   }
-
-  const fixedValue = link.signal.value;
-  const currentValue = getCurrentValue(
-    link.symbol,
-    link.signal.indicator,
-    link.signal.timeframe,
-  );
-
-  const difference = currentValue !== null ? currentValue - fixedValue : 0;
-  const differenceClass = difference >= 0 ? "pos" : "neg";
 
   const condition = link.closeCondition;
   const conditionLabel = "exchangeOrderId" in link ? "Отменить" : "Закрыть";
@@ -120,22 +107,6 @@ export function LinkedSignalCell({
           />
         )}
       </div>
-      
-      {condition?.type === "value" && (
-        <div className="po-signal-values">
-          <span className="indicator">
-            {getIndicatorDisplayName(link.signal.indicator)}:
-          </span>
-          <span className="value">{fixedValue}</span>
-          <MoveRight className="arrow" size={15} />
-          <span className="value">{currentValue ?? fixedValue}</span>
-          <span className={differenceClass}>
-            ({difference >= 0 ? "+" : ""}
-            {difference.toFixed(2)})
-          </span>
-        </div>
-      )}
-
       <div className="po-signal-condition">
         <span className="value">{conditionLabel}: {conditionDescription ?? "выкл."}</span>
       </div>

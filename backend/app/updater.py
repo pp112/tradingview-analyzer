@@ -15,7 +15,6 @@ from backend.storage.paths import CORRELATIONS_FILE
 from backend.storage.writer import (
     read_json,
     save_indicators,
-    save_linked_values,
     save_price_volume_changes,
     save_signals,
     save_correlations,
@@ -89,7 +88,6 @@ class Updater:
         save_market_data(df_candles, timeframe)
         save_signals(signals, timeframe)
         save_indicators(indicators, timeframe)
-        save_linked_values(linked_indicator_values, timeframe)
 
         self.state_manager.set_updated(timeframe)
         

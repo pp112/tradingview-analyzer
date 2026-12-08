@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { PositionSignalLinkResponse } from "../../types/signalLinks";
 import { LinkedSignalCell } from "./LinkedSignalCell";
-import { useSignalLinksStore } from "../../store/useSignalLinksStore";
 
 const mockLink: PositionSignalLinkResponse = {
   id: 123,
@@ -15,6 +14,7 @@ const mockLink: PositionSignalLinkResponse = {
   },
   closeCondition: {
     id: 456,
+    type: "value",
     operator: ">=",
     targetValue: 50000,
   },
@@ -24,18 +24,6 @@ const mockLink: PositionSignalLinkResponse = {
 const meta: Meta<typeof LinkedSignalCell> = {
   title: "Components/LinkedSignalCell",
   component: LinkedSignalCell,
-  beforeEach: () => {
-    useSignalLinksStore.getState().setCurrentValues(
-      [
-        {
-          symbol: "BTC/USDT",
-          indicator: "rsi",
-          value: 0.91,
-        },
-      ],
-      "1h",
-    );
-  },
 };
 
 export default meta;

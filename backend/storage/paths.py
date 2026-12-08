@@ -9,7 +9,6 @@ VALUES_DIR = DATA_DIR / "values"
 INDICATORS_DIR = VALUES_DIR / "indicators"
 SIGNALS_DIR = VALUES_DIR / "signals"
 CORRELATIONS_FILE = VALUES_DIR / "correlations" / "correlations.json"
-LINKED_VALUES_FILE = VALUES_DIR / "linked_values" / "linked_values.json"
 PRICE_VOLUME_FILE = VALUES_DIR / "price_vol_changes" / "price_vol_changes.json"
 
 

@@ -1,9 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import TypeAdapter
 from sqlmodel import Session
 
 from backend.api.mappers import make_order_link_response, make_position_link_response
-from backend.schemas.linked_values import CurrentIndicatorValueResponse
 from backend.signal_links.service import (
     SignalLinkService, 
     SignalLinkNotFoundError,
@@ -21,13 +19,9 @@ from backend.schemas.signal_links import (
     UpdateSignalLinkRequest,
 )
 from backend.schemas.common import ActionResponse
-from backend.storage.paths import LINKED_VALUES_FILE
-from backend.storage.writer import read_json
 
 
 router = APIRouter(prefix="/links", tags=["signal links"])
-
-LINKED_VALUES_ADAPTER = TypeAdapter(list[CurrentIndicatorValueResponse])
 
 
 @router.get("", response_model=SignalLinksResponse)
@@ -50,16 +44,6 @@ def get_signal_links(session: Session = Depends(get_session)):
             for link, snapshot, condition in order_links_data
         ],
     )
-
-
-@router.get("/values", response_model=list[CurrentIndicatorValueResponse])
-def get_linked_signal_values(tf: str):
-    """
-    Возвращает текущие значения индикаторов для привязанных сигналов
-    указанного таймфрейма.
-    """
-    data = read_json(LINKED_VALUES_FILE, default={})
-    return LINKED_VALUES_ADAPTER.validate_python(data.get(tf, []))
 
 
 @router.post("/positions", response_model=PositionSignalLinkResponse)
