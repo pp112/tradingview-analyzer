@@ -1,51 +1,30 @@
 {
-    "columns": [
-        "close"
-    ],
-    "filter": [
-        {
-            "left": "exchange",
-            "operation": "in_range",
-            "right": [
-                "BYBIT"
-            ]
-        },
-        {
-            "left": "currency_id",
-            "operation": "in_range",
-            "right": [
-                "XTVCUSDT"
-            ]
-        }
-    ],
-    "ignore_unknown_fields": false,
-    "range": [
-        0,
-        1000
-    ],
-    "sort": {
-        "sortBy": "24h_vol|5",
-        "sortOrder": "desc"
+  "columns": [
+    { "id": "TickerUniversal", "params": {} }
+  ],
+  "market_settings": { "markets": ["crypto"], "is_primary_listing": false },
+  "scanner_product_label": "popup-screener-crypto-cex",
+  "sort": {
+    "sortBy": { "id": "Volume24h", "params": { "timebased": "Interval24H" } },
+    "sortOrder": "desc"
+  },
+  "range": [0, 1500],
+  "lang": "ru",
+  "filters": [
+    {
+      "left": { "column": { "id": "Exchange", "params": {} } },
+      "right": { "values": ["BYBIT"] },
+      "type": "CheckboxGroup"
     },
-    "filter2": {
-        "operator": "and",
-        "operands": [
-            {
-                "expression": {
-                    "left": "typespecs",
-                    "operation": "has",
-                    "right": [
-                        "perpetual"
-                    ]
-                }
-            },
-            {
-                "expression": {
-                    "left": "centralization",
-                    "operation": "equal",
-                    "right": "cex"
-                }
-            }
-        ]
+    {
+      "left": { "column": { "id": "QuoteCurrency", "params": {} } },
+      "right": { "values": ["XTVCUSDT"] },
+      "type": "CheckboxGroup"
+    },
+    {
+      "left": { "column": { "id": "SymbolType", "params": {} } },
+      "right": { "values": ["Perpetual"] },
+      "type": "CheckboxGroup"
     }
+  ]
 }

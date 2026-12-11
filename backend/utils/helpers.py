@@ -30,13 +30,17 @@ def filter_by_symbol(symbol: str, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def to_display_symbol(symbol: str) -> str:
-    """BTCUSDT.P → BTC/USDT"""
-    if "/" in symbol:
+    """
+    (BYBIT:BTCUSDT.P; BTCUSDT.P) → BTC/USDT
+    """
+    if "/" in symbol and ":" not in symbol:
         return symbol
-    symbol = symbol.replace(".P", "")
-    if symbol.endswith("USDT"):
-        return f"{symbol[:-4]}/USDT"
-    return symbol
+    market_symbol = symbol.split(":", 1)[1] if ":" in symbol else symbol
+    clean_pair = market_symbol.removesuffix(".P")
+    if clean_pair.endswith("USDT"):
+        base = clean_pair.removesuffix("USDT")
+        return f"{base}/USDT"
+    return clean_pair
 
 
 def to_exchange_symbol(symbol: str) -> str:

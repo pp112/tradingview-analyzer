@@ -15,3 +15,7 @@ def get_portfolio_service(request: Request) -> PortfolioService:
 
 def get_broadcaster(request: Request) -> Broadcaster:
     return request.app.state.broadcaster
+
+
+def get_symbol_logos(request: Request) -> dict[str, str]:
+    return request.app.state.symbol_logos

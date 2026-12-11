@@ -12,6 +12,7 @@ from backend.events.broadcaster import Broadcaster
 from backend.exchange_portfolio.service import PortfolioService
 from backend.exchanges.base import ExchangeApiError
 from backend.exchanges.client_factory import create_bybit_client
+from backend.market.http_client import fetch_ticker_snapshot
 from backend.storage.database import init_db
 from backend.app.state_manager import StateManager
 
@@ -49,6 +50,7 @@ class App:
         fastapi_app.state.broadcaster = broadcaster
         fastapi_app.state.exchange_client = client
         fastapi_app.state.portfolio_service = portfolio_service
+        fastapi_app.state.symbol_logos = {}
     
     async def start(self):
         """
@@ -59,6 +61,7 @@ class App:
         console.print("[bold cyan]──────────────── Запуск приложения ────────────────[/bold cyan]")
 
         self._setup_signal_handlers()
+        await self._load_symbol_logos()
         await self._start_server()
         await self._sync_portfolio()
         await self._run_startup()
@@ -67,6 +70,17 @@ class App:
         logger.info("Приложение запущено и работает")
         await self.stop_event.wait()
         logger.info("Приложение завершено корректно.")
+
+    async def _load_symbol_logos(self):
+        """
+        Загружает логотипы символов с TradingView и сохраняет их в состоянии приложения.
+        """
+        try:
+            snapshot = await fetch_ticker_snapshot()
+        except Exception as e:
+            logger.error(f"Не удалось загрузить логотипы символов: {e}")
+            return
+        fastapi_app.state.symbol_logos = snapshot.logo_ids
 
     async def _start_server(self):
         """

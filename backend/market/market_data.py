@@ -4,7 +4,7 @@ from dataclasses import asdict
 
 import pandas as pd
 
-from backend.market import TradingViewWebSocket, fetch_tickers
+from backend.market import TradingViewWebSocket, fetch_ticker_snapshot
 from backend.models import Timeframe, Candle
 from backend.utils import create_progress, to_display_symbol
 
@@ -32,7 +32,8 @@ async def fetch_all_historical_candles(timeframe: Timeframe) -> pd.DataFrame:
     - загрузка свечей чанками через WebSocket
     - сбор результатов в DataFrame  
     """
-    tickers = list(await fetch_tickers())
+    snapshot = await fetch_ticker_snapshot()
+    tickers = snapshot.tickers
     chunks = _chunk_list(tickers, CHUNK_SIZE)
     results = await _run_ws_pool(chunks, len(tickers), timeframe)
 

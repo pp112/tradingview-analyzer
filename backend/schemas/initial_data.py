@@ -8,3 +8,4 @@ class InitialDataResponse(ApiModel):
     signals: dict[str, list[SignalResponse]]
     price_changes: list[PriceVolumeResponse]
     portfolio: PortfolioResponse
+    symbol_logos: dict[str, str | None]

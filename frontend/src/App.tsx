@@ -9,12 +9,14 @@ import { MoversCard } from "./features/movers/MoversCard";
 import { PositionsOrdersCard } from "./features/positions-orders/PositionsOrdersCard";
 import { useSignalLinks } from "./hooks/useSignalLinks";
 import { usePortfolioStore } from "./store/usePortfolioStore";
+import { useSymbolLogosStore } from "./store/useSymbolLogosStore";
 
 export default function App() {
   const [activePage, setActivePage] = useState("home");
   const setAllSignals = useSignalsStore((s) => s.setAllSignals);
   const setPriceVolume = useSignalsStore((s) => s.setPriceVolume);
   const setPortfolio = usePortfolioStore((s) => s.setPortfolio);
+  const setLogoIds = useSymbolLogosStore((s) => s.setLogoIds);
   const setConnectionStatus = useSignalsStore((s) => s.setConnectionStatus);
 
   useSSE();
@@ -26,13 +28,14 @@ export default function App() {
         setAllSignals(data.signals);
         setPriceVolume(data.priceChanges);
         setPortfolio(data.portfolio);
+        setLogoIds(data.symbolLogos);
         setConnectionStatus("connected");
       })
       .catch((err) => {
         console.error("Не удалось загрузить начальные данные:", err);
         setConnectionStatus("error");
       });
-  }, [setAllSignals, setPriceVolume, setPortfolio, setConnectionStatus]);
+  }, [setAllSignals, setPriceVolume, setPortfolio, setLogoIds, setConnectionStatus]);
 
   return (
     <main className="main">

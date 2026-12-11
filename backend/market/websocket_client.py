@@ -105,7 +105,7 @@ class TradingViewWebSocket:
         """
         Отпраявляет сообщения для получения исторических данных.
         """
-        symbol_string = "=" + json.dumps({"symbol": f"BYBIT:{symbol}"})
+        symbol_string = "=" + json.dumps({"symbol": f"{symbol}"})
 
         await self._send_message("resolve_symbol", [self._chart_session, f"sds_sym_{self._i}", symbol_string])
 

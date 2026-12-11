@@ -64,4 +64,5 @@ export type InitialDataResponse = {
   signals: Partial<Record<Timeframe, Signal[]>>;
   priceChanges: PriceVolumeData;
   portfolio: PortfolioResponse;
+  symbolLogos: Record<string, string>;
 };

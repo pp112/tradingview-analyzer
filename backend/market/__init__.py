@@ -1,3 +1,3 @@
-from .http_client import fetch_tickers
+from .http_client import fetch_ticker_snapshot
 from .websocket_client import TradingViewWebSocket
 from .market_data import fetch_all_historical_candles

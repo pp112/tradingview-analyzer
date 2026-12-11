@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getSymbolLogoUrl } from "../../utils/symbol";
+import { useSymbolLogosStore } from "../../store/useSymbolLogosStore";
 
 const SYMBOL_LOGO_SIZE = 18;
 
@@ -7,10 +7,15 @@ interface SymbolLogoProps {
   symbol: string;
 }
 
+function getSymbolLogoUrl(logoId: string): string {
+  return `https://s3-symbol-logo.tradingview.com/${logoId}.svg`;
+}
+
 export function SymbolLogo({ symbol }: SymbolLogoProps) {
+  const logoId = useSymbolLogosStore((s) => s.logoIds[symbol]);
   const [failed, setFailed] = useState(false);
   
-  if (failed) {
+  if (!logoId || failed) {
     return (
       <span
         className="sym-logo-fallback"
@@ -23,7 +28,7 @@ export function SymbolLogo({ symbol }: SymbolLogoProps) {
 
   return (
     <img
-      src={getSymbolLogoUrl(symbol)}
+      src={getSymbolLogoUrl(logoId)}
       alt={symbol}
       width={SYMBOL_LOGO_SIZE}
       height={SYMBOL_LOGO_SIZE}

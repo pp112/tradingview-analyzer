@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from backend.api.dependencies import get_portfolio_service
+from backend.api.dependencies import get_portfolio_service, get_symbol_logos
 from backend.api.mappers import make_portfolio_response
 from backend.exchange_portfolio.service import PortfolioService
 from backend.schemas.initial_data import InitialDataResponse
@@ -14,6 +14,7 @@ router = APIRouter(tags=["initial_data"])
 @router.get("/initial_data", response_model=InitialDataResponse)
 def get_initial_data(
     portfolio_service: PortfolioService = Depends(get_portfolio_service),
+    symbol_logos: dict[str, str] = Depends(get_symbol_logos),
 ):
     """
     Возвращает все актуальные данные для клиента при первом подключении:
@@ -30,4 +31,5 @@ def get_initial_data(
         signals=signals,
         price_changes=price_changes,
         portfolio=make_portfolio_response(portfolio_service.latest),
+        symbol_logos=symbol_logos,
     )
