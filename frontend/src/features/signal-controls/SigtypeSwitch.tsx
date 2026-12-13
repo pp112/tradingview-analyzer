@@ -4,7 +4,6 @@ import type { Sigtype } from "../../types/signal";
 const SIGTYPES: { value: Sigtype, label: string }[] = [
   { value: "all", label: "Все" },
   { value: "strong", label: "Сильные" },
-  { value: "combined", label: "Комбинированные" },
 ];
 
 export function SigtypeSwitch() {

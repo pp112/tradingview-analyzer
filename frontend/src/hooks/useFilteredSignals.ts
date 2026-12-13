@@ -1,17 +1,16 @@
 import { useMemo } from "react";
 import { useFiltersStore } from "../store/useFiltersStore";
 import { useSignalsStore } from "../store/useSignalsStore";
-import type { CombinedSignal, Signal } from "../types/signal";
+import type { Signal } from "../types/signal";
 import {
   applyTopN,
-  filterCombined,
   filterStrong,
   sortByColumn,
 } from "../utils/sorting";
 
 const EMPTY_SIGNALS: Signal[] = [];
 
-export function useFilteredSignals(): Signal[] | CombinedSignal[] {
+export function useFilteredSignals(): Signal[] {
   const timefrarme = useFiltersStore((s) => s.timeframe);
   const indicator = useFiltersStore((s) => s.indicator);
   const sigtype = useFiltersStore((s) => s.sigtype);
@@ -31,11 +30,6 @@ export function useFilteredSignals(): Signal[] | CombinedSignal[] {
     }
 
     rows = rows.filter((s) => s.correlation <= correlation);
-
-    if (sigtype === "combined") {
-      const filtered = filterCombined(rows);
-      return sortByColumn(filtered, sort);
-    }
 
     const filtered = sigtype === "strong" ? filterStrong(rows, topN) : rows;
     let result = sortByColumn(filtered, sort);

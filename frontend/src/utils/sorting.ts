@@ -1,4 +1,4 @@
-import type { CombinedSignal, Signal, SortState } from "../types/signal";
+import type { Signal, SortState } from "../types/signal";
 import { getSignalValue } from "./signal";
 
 export function filterStrong(rows: Signal[], topN: number | null): Signal[] {
@@ -15,37 +15,6 @@ export function filterStrong(rows: Signal[], topN: number | null): Signal[] {
     ...byIndicator("macd"),
     ...byIndicator("emaSma"),
   ];
-}
-
-export function filterCombined(rows: Signal[]): CombinedSignal[] {
-  const countBySymbol: Record<string, number> = {};
-  rows.forEach((row) => {
-    countBySymbol[row.symbol] = (countBySymbol[row.symbol] || 0) + 1;
-  });
-
-  const combined = rows.filter((row) => countBySymbol[row.symbol] >= 2);
-
-  const grouped: Record<string, CombinedSignal> = {};
-  combined.forEach((row) => {
-    if (!grouped[row.symbol]) {
-      grouped[row.symbol] = {
-        symbol: row.symbol,
-        direction: row.direction,
-        rsi: null,
-        macd: null,
-        emaSma: null,
-        volRatio: row.volRatio,
-        correlation: row.correlation,
-      };
-    }
-    grouped[row.symbol][row.indicator] = getSignalValue(row);
-  });
-
-  return Object.values(grouped).filter((group) => {
-    const symbolRows = combined.filter((row) => row.symbol === group.symbol);
-    const directions = new Set(symbolRows.map((row) => row.direction));
-    return directions.size === 1;
-  });
 }
 
 export function sortByColumn<T extends Record<string, unknown>>(

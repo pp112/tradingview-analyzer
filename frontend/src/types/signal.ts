@@ -7,7 +7,7 @@ export type IndicatorType = "rsi" | "macd" | "emaSma" | "volRatio";
 
 export type Direction = "ВВЕРХ" | "ВНИЗ";
 
-export type Sigtype = "all" | "strong" | "combined";
+export type Sigtype = "all" | "strong";
 
 export type OscillatorSignal = {
   symbol: string;
@@ -29,26 +29,13 @@ export type CrossoverSignal = {
 
 export type Signal = OscillatorSignal | CrossoverSignal;
 
-export type CombinedSignal = {
-  symbol: string;
-  direction: Direction;
-  rsi: number | null;
-  macd: number | null;
-  emaSma: number | null;
-  volRatio: number;
-  correlation: number;
-};
-
 export type SortColumn =
   | "symbol"
   | "signalValue"
   | "indicator"
   | "direction"
   | "volRatio"
-  | "correlation"
-  | "rsi"
-  | "macd"
-  | "emaSma";
+  | "correlation";
 
 export type SortState = {
   column: SortColumn | null;
