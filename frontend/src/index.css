@@ -588,6 +588,10 @@ th.sorted-desc .sort-icon::after {
   white-space: nowrap;
 }
 
+.signal-table td.sym-cell {
+  padding: 8px 12px;
+}
+
 .sym-link {
   display: flex;
   align-items: center;
@@ -1996,3 +2000,45 @@ corr-last-child {
   background: var(--confirm-bg-hover);
   border-color: var(--confirm-border-hover);
 }
+
+/* ── Agreement signals ────────────────────────────────────────────────────────────────── */
+.ag-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: 700 0.68rem var(--font-ui);
+  line-height: 1.2;
+}
+
+.ag-counter span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ag-counter:hover {
+  filter: brightness(1.3);
+}
+
+.ag-confirming {
+  color: var(--green);
+}
+
+.ag-conflicting {
+  color: var(--yellow);
+}
+
+.ag-counter-arrow {
+  margin-left: 1px;
+  opacity: 0;
+  transition: opacity 0.13s ease;
+}
+
+.ag-counter:hover .ag-counter-arrow {
+  opacity: 1;
+  color: var(--text1);
+} 

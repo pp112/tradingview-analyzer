@@ -4,13 +4,16 @@ import { useFiltersStore } from "../../store/useFiltersStore";
 import { volumeClass } from "../../utils/formatters";
 import type { Signal } from "../../types/signal";
 import { getSignalValue } from "../../utils/signal";
+import type { Agreement } from "../../domain/signal-agreement/types";
+import { AgreementCounter } from "./AgreementCounter";
 
 type SignalRowProps = {
   signal: Signal;
   index: number;
+  agreement: Agreement;
 };
 
-export function SignalRow({ signal, index }: SignalRowProps) {
+export function SignalRow({ signal, index, agreement }: SignalRowProps) {
   const indicator = useFiltersStore((s) => s.indicator);
   const isVolume = indicator === "volRatio";
   const volClass = volumeClass(signal.volRatio);
@@ -23,6 +26,7 @@ export function SignalRow({ signal, index }: SignalRowProps) {
       <td className="th-fav">☆</td>
       <td className="sym-cell">
         <SymbolLink symbol={signal.symbol} />
+        <AgreementCounter agreement={agreement} />
       </td>
 
       {isVolume ? (
